@@ -390,3 +390,11 @@ This file tracks all decisions, user inputs, and AI responses throughout the AI-
 **Context**: OPERATIONS phase, UI/UX Refinements stage. Light-mode hero legibility fix shipping to main.
 
 ---
+
+## Feature Ideation — Coach Personas + Specialist Agents
+**Timestamp**: 2026-12-01T00:00:00Z
+**User Input**: "Come up with feature details for 1 ask me any clarifying questions. For 2 I want to come up with something like this and this. Priority is getting 1 version of the first screenshot and the the second screen shot is a list of agents each with a specialized task" (with two screenshots: (1) Macro Trainer Instagram post — "Pick how it talks to you" coaching-style picker with three personas: Encouraging/Sam, Explain the why/Eisley, Direct/Mark; (2) TikTok ad — Drew Hoffman's Grok Bot setup with a list of specialist agents: Vital (sleep), Trail, Recon, Fuel, Coach). Prior turns: user asked what Amazon's Ergo open model could enable for portfolio projects.
+**AI Response**: Checked aidlc-state.md, preferences.md (inline one-at-a-time questions override the question-file default), and the My Fitness App case study. Began clarifying questions, starting with where the feature gets built.
+**Context**: Pre-inception feature ideation for My Fitness App (coach persona picker = priority; specialist agent list = later).
+
+---
