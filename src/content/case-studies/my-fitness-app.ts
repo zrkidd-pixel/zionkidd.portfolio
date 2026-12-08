@@ -105,7 +105,7 @@ export const myFitnessApp: CaseStudy = {
             ['Hevy', '[Workout tracker, built for logging lifts](https://apps.apple.com/app/id1458862350), not meals', 'Free tier limits routines and history; Pro is $23.99 a year'],
             ['My Fitness App', 'Describe a meal, take a photo or scan a barcode, then an AI coach proposes plan changes you approve', 'No account needed to start, with training, nutrition and coaching in one app'],
           ],
-          icons: [undefined, undefined, undefined, undefined, undefined],
+          icons: ['/app-icons/myfitnesspal.png', '/app-icons/macrofactor.png', '/app-icons/cronometer.png', '/app-icons/hevy.png', undefined],
         },
       },
       {

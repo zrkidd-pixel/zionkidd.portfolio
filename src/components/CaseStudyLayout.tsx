@@ -240,7 +240,8 @@ export function RichText({ text }: { text: string }) {
 
 function AppIcon({ name, src }: { name: string; src?: string }) {
   if (src) {
-    return <img className="case-study__app-icon" src={src} alt="" width={28} height={28} loading="lazy" />
+    const url = src.startsWith('/') ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}${src}` : src
+    return <img className="case-study__app-icon" src={url} alt="" width={28} height={28} loading="lazy" />
   }
   return (
     <span className="case-study__app-icon case-study__app-icon--fallback" aria-hidden="true">
