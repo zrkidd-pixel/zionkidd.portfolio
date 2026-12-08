@@ -11,7 +11,7 @@ export const myFitnessApp: CaseStudy = {
   name: 'My Fitness App',
   emoji: '💪',
   oneLineSummary:
-    'An AI-native fitness tracker that makes nutrition logging take seconds instead of minutes — describe a meal or snap a photo and it is logged — alongside training and body composition tracking, powered by an open-weight model and local-first by design.',
+    'An AI-native fitness tracker that makes nutrition logging take seconds instead of minutes — describe a meal or snap a photo and it is logged — alongside training and body composition tracking, with open-weight models behind the meal logging and a local-first design.',
 
   problem:
     "Logging nutrition accurately is tedious enough that most people quit: manually searching and tapping for every ingredient is slow, so people either stop logging or start estimating by eye. The data that would tell them what is actually working never gets captured. On top of that, most fitness apps require an account and a subscription before they let you track anything.",
@@ -22,7 +22,7 @@ export const myFitnessApp: CaseStudy = {
   insight:
     "I built this to track my own results, based on what I thought was best — not what a generic app assumed. The insight: the bottleneck in tracking nutrition is not motivation, it is input friction. If describing a meal in plain language is all it takes, logging stops being a chore and the data finally gets captured. That makes AI the core of the product, not a feature bolted onto a food database.",
   solution:
-    "Built a local-first app — all data in the browser's IndexedDB, no login — covering Training (structured multi-week programs plus free-form workout logging), Nutrition (AI-assisted logging from a text description or a meal photo, plus barcode scanning via Open Food Facts), and Progress (weight, body fat %, measurements, activity streaks, progress photos). The only server-side piece is a minimal API proxy that keeps the AI provider's key off the client — everything else runs entirely in the browser. Deliberately did NOT build, in this version: user accounts or cloud sync (keeping data on the device is a design choice that also keeps the product cheap to run and simple to trust), a social/community layer, or a real coach/trainer backend — the 'trainer contact' card on the dashboard is intentionally a static UI element, not a second user type. The sections below describe what comes next.",
+    "Built a local-first app — all data in the browser's IndexedDB, no login — covering Training (structured multi-week programs plus free-form workout logging), Nutrition (AI-assisted logging from a text description or a meal photo, plus barcode scanning via Open Food Facts), and Progress (weight, body fat %, measurements, activity streaks, progress photos). Meal logging goes through a server-side proxy that keeps the AI provider's key off the client, with request validation and rate limiting. Beyond the core app, I also built goal setting with nutrition and program suggestions, an AI Coach with three specialist agents (training, nutrition, and diagnosis) that proposes changes the user confirms, and an optional human Coach View with accounts. These are behind feature flags, off by default, so the default experience stays account-free and the AI Coach only runs on the server when explicitly enabled. Deliberately did NOT build: a social/community layer, or any default requirement to sign in. The sections below describe what comes next.",
 
   distribution: placeholder('Add real distribution numbers here once available — e.g. social posts, view counts.'),
   feedback: placeholder('Add what changed based on real user feedback here — especially anything users did that surprised you.'),
@@ -37,9 +37,9 @@ export const myFitnessApp: CaseStudy = {
       {
         title: 'Why an open-weight model matters',
         paragraphs: [
-          "The AI behind meal and photo logging is Llama 3.2 Vision, an open-weight model served through Groq. That choice is a strategic one, and the industry is making the same bet. A September 2026 Futurum Group survey of 200 enterprise respondents reports that open-weight models are now 34% of enterprise AI token usage, up from 23% a year earlier, with the main drivers being cost and control. Databricks reported that within a month of release, Llama 3 accounted for nearly 40% of all open-source model usage on its platform.",
+          "The AI behind meal and photo logging is open-weight: OpenAI's gpt-oss-120b reads meal descriptions and Qwen reads meal photos, both served through Groq. That choice is a strategic one, and the industry is making the same bet. A September 2026 Futurum Group survey of 200 enterprise respondents reports that open-weight models are now 34% of enterprise AI token usage, up from 23% a year earlier, with the main drivers being cost and control. Databricks reported that within a month of release, Llama 3 accounted for nearly 40% of all open-source model usage on its platform.",
           "Regulated industries use open models for privacy: TU Dresden's clinical AI group chose locally deployable Llama models so sensitive patient data never leaves hospital infrastructure, and a 2026 radiology paper describes an isolation-first, on-premise architecture for open-weight models because many hospitals do not permit external LLM services with clinical data. Food logs are health data. The same logic applies.",
-          "For this product, open weights mean three things: no lock-in to a single vendor's pricing or deprecation schedule, the ability to fine-tune on food data, and a credible path to running the model on-device or in a private deployment. The honest caveat: open models demand more engineering to run well, and general-purpose vision models are not yet precise enough for exact calorie counts on their own, which is why the plan below puts accuracy measurement and a human correction loop first.",
+          "The AI Coach is the exception today: it runs on Amazon's Ergo model through Amazon Bedrock, which is not open-weight, so the open-weight claim applies to meal logging. For the meal logging, open weights mean three things: no lock-in to a single vendor's pricing or deprecation schedule, the ability to fine-tune on food data, and a credible path to running the model on-device or in a private deployment. The honest caveat: open models demand more engineering to run well, and general-purpose vision models are not yet precise enough for exact calorie counts on their own, which is why the plan below puts accuracy measurement and a human correction loop first.",
         ],
         sources: [
           { label: 'Futurum Group: enterprises embrace open weights', href: 'https://futurumgroup.com/insights/enterprises-embrace-open-weights-but-infrastructure-sellers-profit-most/' },
@@ -75,7 +75,7 @@ export const myFitnessApp: CaseStudy = {
         table: {
           headers: ['Decision', 'Chose', 'Why'],
           rows: [
-            ['Closed frontier model vs. open-weight model', 'Open-weight', 'No vendor lock-in, fine-tunable on food data, and a path to private or on-device inference'],
+            ['Closed frontier model vs. open-weight model', 'Open-weight for meal logging', 'No vendor lock-in, fine-tunable on food data, and a path to private or on-device inference'],
             ['Cloud accounts vs. local-first', 'Local-first for v1', 'Lower cost to serve and less to trust; sync becomes opt-in later'],
             ['Huge food database vs. AI estimation', 'AI estimation with barcode fallback', 'Removes the search-and-tap work that makes people quit'],
             ['Automatic logging vs. user confirmation', 'AI proposes, user confirms', 'Accuracy of vision models alone is not precise enough yet'],
@@ -110,7 +110,7 @@ export const myFitnessApp: CaseStudy = {
       {
         title: 'Roadmap',
         bullets: [
-          'Now: text, photo, and barcode logging with Llama 3.2 Vision; training and body composition tracking.',
+          'Now: text, photo, and barcode logging with open-weight models; training, goals, and body composition tracking; AI Coach and Coach View built behind feature flags.',
           'Next: an accuracy benchmark on labeled meals, an edit-and-learn correction loop, and a daily summary.',
           'Later: fine-tuned food model, opt-in encrypted sync, on-device inference, and optional coach sharing.',
         ],
@@ -119,12 +119,15 @@ export const myFitnessApp: CaseStudy = {
   },
 
   techStack: [
-    'Next.js 14',
+    'Next.js',
     'TypeScript',
     'Redux Toolkit',
     'Dexie.js (IndexedDB)',
     'Tailwind CSS + shadcn/ui',
-    'Groq (open-weight Llama 3.2 Vision)',
+    'Groq (open-weight gpt-oss and Qwen)',
+    'Amazon Bedrock (AI Coach)',
+    'Supabase (optional Coach View)',
+    'Upstash Redis (rate limiting)',
     'Vitest',
     'fast-check (property-based testing)',
   ],
