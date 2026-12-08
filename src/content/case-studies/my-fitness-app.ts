@@ -52,17 +52,9 @@ export const myFitnessApp: CaseStudy = {
       {
         title: 'Why an open-weight model matters',
         paragraphs: [
-          "The AI behind meal and photo logging is open-weight: OpenAI's gpt-oss-120b reads meal descriptions and Qwen reads meal photos, both served through Groq. That choice is a strategic one, and the industry is making the same bet. A September 2026 Futurum Group survey of 200 enterprise respondents reports that open-weight models are now 34% of enterprise AI token usage, up from 23% a year earlier, with the main drivers being cost and control. Databricks reported that within a month of release, Llama 3 accounted for nearly 40% of all open-source model usage on its platform.",
-          "Regulated industries use open models for privacy: TU Dresden's clinical AI group chose locally deployable Llama models so sensitive patient data never leaves hospital infrastructure, and a 2026 radiology paper describes an isolation-first, on-premise architecture for open-weight models because many hospitals do not permit external LLM services with clinical data. Food logs are health data. The same logic applies.",
-          "The AI Coach follows the same approach: it runs on Amazon's Ergo, an open-weight model released under the Amazon Ergo Open-Weights License, served through Amazon Bedrock. Open-weight here means the weights can be downloaded, fine-tuned and self-hosted; the training code and data are not released. Across the app, open weights mean three things: no lock-in to a single vendor's pricing or deprecation schedule, the ability to fine-tune on food data, and a credible path to running the model on-device or in a private deployment. The honest caveat: open models demand more engineering to run well, and general-purpose vision models are not yet precise enough for exact calorie counts on their own, which is why the plan below puts accuracy measurement and a human correction loop first.",
-        ],
-        sources: [
-          { label: 'AWS: Amazon Ergo', href: 'https://aws.amazon.com/ergo' },
-          { label: 'Futurum Group: enterprises embrace open weights', href: 'https://futurumgroup.com/insights/enterprises-embrace-open-weights-but-infrastructure-sellers-profit-most/' },
-          { label: 'CIO Dive: Databricks open-source usage', href: 'https://www.ciodive.com/news/enterprise-open-source-generative-ai-usage-Databricks/719047/' },
-          { label: 'Meta: TU Dresden oncology with Llama', href: 'https://ai.meta.com/blog/dresden-advancing-precision-oncology-built-with-llama/' },
-          { label: 'arXiv: on-premise open-weight LLMs in radiology', href: 'https://arxiv.org/pdf/2604.22768' },
-          { label: 'arXiv: benchmark of multimodal models for nutrition', href: 'https://arxiv.org/html/2507.07048v1' },
+          "The AI behind meal and photo logging is open-weight: OpenAI's gpt-oss-120b reads meal descriptions and Qwen reads meal photos, both served through Groq. That choice is a strategic one, and the industry is making the same bet. A September 2026 [Futurum Group survey](https://futurumgroup.com/insights/enterprises-embrace-open-weights-but-infrastructure-sellers-profit-most/) of 200 enterprise respondents reports that open-weight models are now 34% of enterprise AI token usage, up from 23% a year earlier, with the main drivers being cost and control. [Databricks reported](https://www.ciodive.com/news/enterprise-open-source-generative-ai-usage-Databricks/719047/) that within a month of release, Llama 3 accounted for nearly 40% of all open-source model usage on its platform.",
+          "Regulated industries use open models for privacy: [TU Dresden's clinical AI group](https://ai.meta.com/blog/dresden-advancing-precision-oncology-built-with-llama/) chose locally deployable Llama models so sensitive patient data never leaves hospital infrastructure, and a [2026 radiology paper](https://arxiv.org/pdf/2604.22768) describes an isolation-first, on-premise architecture for open-weight models because many hospitals do not permit external LLM services with clinical data. Food logs are health data. The same logic applies.",
+          "The AI Coach follows the same approach: it runs on [Amazon's Ergo](https://aws.amazon.com/ergo), an open-weight model released under the Amazon Ergo Open-Weights License, served through Amazon Bedrock. Open-weight here means the weights can be downloaded, fine-tuned and self-hosted; the training code and data are not released. Across the app, open weights mean three things: no lock-in to a single vendor's pricing or deprecation schedule, the ability to fine-tune on food data, and a credible path to running the model on-device or in a private deployment. The honest caveat: open models demand more engineering to run well, and general-purpose vision models, as a [multimodal nutrition benchmark](https://arxiv.org/html/2507.07048v1) shows, are not yet precise enough for exact calorie counts on their own, which is why the plan below puts accuracy measurement and a human correction loop first.",
         ],
       },
       {
@@ -92,7 +84,7 @@ export const myFitnessApp: CaseStudy = {
           headers: ['Decision', 'Chose', 'Why'],
           rows: [
             ['Closed frontier model vs. open-weight model', 'Open-weight everywhere', 'No vendor lock-in, fine-tunable on food data, and a path to private or on-device inference'],
-            ['Cloud accounts vs. local-first', 'Local-first for v1', 'Lower cost to serve and less to trust; sync becomes opt-in later'],
+            ['Cloud accounts vs. local-first', 'Local-first by default, accounts opt-in', 'Lower cost to serve and less to trust; accounts and sync exist only for the human Coach View'],
             ['Huge food database vs. AI estimation', 'AI estimation with barcode fallback', 'Removes the search-and-tap work that makes people quit'],
             ['Automatic logging vs. user confirmation', 'AI proposes, user confirms', 'Accuracy of vision models alone is not precise enough yet'],
             ['Broad social features vs. focused tracking', 'Focused tracking', 'Retention comes from a clear daily loop, not feature count'],
@@ -101,14 +93,19 @@ export const myFitnessApp: CaseStudy = {
       },
       {
         title: 'Differentiation',
+        paragraphs: [
+          'Prices and features below are as listed on each app\'s own pages when I checked, and they change often. Each row links to the source.',
+        ],
         table: {
-          headers: ['Typical nutrition app', 'My Fitness App'],
+          headers: ['App', 'How it handles meal logging', 'What AI logging costs'],
           rows: [
-            ['Search a database and tap each ingredient', 'Describe the meal or take a photo'],
-            ['Closed, vendor-controlled AI if any', 'Open-weight model you can fine-tune, swap, or self-host'],
-            ['Nutrition and training in separate apps', 'Training, nutrition, and body composition in one place'],
-            ['Account required before first log', 'First log in seconds, data on your device'],
+            ['MyFitnessPal', '[Meal Scan and Barcode Scan](https://www.myfitnesspal.com/premium-plus) are Premium features', 'Premium is $79.99 a year'],
+            ['MacroFactor', '[Photo, text, voice and barcode logging](https://apps.apple.com/us/app/-/id1553503471)', 'Subscription only: $11.99 a month or $71.99 a year'],
+            ['Cronometer', '[Photo logging is Gold-only](https://cronometer.com/blog/photo-logging/)', 'Requires a Gold subscription'],
+            ['Hevy', '[Workout tracker, built for logging lifts](https://apps.apple.com/app/id1458862350), not meals', 'Free tier limits routines and history; Pro is $23.99 a year'],
+            ['My Fitness App', 'Describe a meal, take a photo or scan a barcode, then an AI coach proposes plan changes you approve', 'No account needed to start, with training, nutrition and coaching in one app'],
           ],
+          icons: [undefined, undefined, undefined, undefined, undefined],
         },
       },
       {
@@ -126,9 +123,9 @@ export const myFitnessApp: CaseStudy = {
       {
         title: 'Roadmap',
         bullets: [
-          'Now: text, photo, and barcode logging; training, goals, and body composition tracking; the AI Coach with three specialist agents and a human Coach View, all on open-weight models.',
-          'Next: an accuracy benchmark on labeled meals, an edit-and-learn correction loop, and a daily summary.',
-          'Later: fine-tune an open-weight model on food and coaching data, opt-in encrypted sync, and on-device inference so the coach can run privately.',
+          'Now: text, photo, and barcode logging; training, goals, and body composition tracking; the AI Coach with three specialist agents; and a human Coach View with opt-in accounts and sync, all AI on open-weight models.',
+          'Next: an accuracy benchmark on labeled meals, an edit-and-learn correction loop for AI estimates, and a daily recap notification.',
+          'Later: fine-tune an open-weight model on food and coaching data, end-to-end encrypted sync, and on-device inference so the coach can run privately.',
         ],
       },
     ],

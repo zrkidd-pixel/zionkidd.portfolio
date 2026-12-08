@@ -160,12 +160,16 @@ function VisionBlock({ vision }: { vision: NonNullable<CaseStudy['vision']> }) {
         <section key={section.title} className="case-study__section">
           <h2>{section.title}</h2>
           {section.paragraphs?.map((text) => (
-            <p key={text}>{text}</p>
+            <p key={text}>
+              <RichText text={text} />
+            </p>
           ))}
           {section.bullets && (
             <ul className="case-study__bullets">
               {section.bullets.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item}>
+                  <RichText text={item} />
+                </li>
               ))}
             </ul>
           )}
@@ -187,10 +191,19 @@ function VisionBlock({ vision }: { vision: NonNullable<CaseStudy['vision']> }) {
                       {row.map((cell, i) =>
                         i === 0 ? (
                           <th key={`${i}-${cell}`} scope="row">
-                            {cell}
+                            {section.table?.icons ? (
+                              <span className="case-study__app-cell">
+                                <AppIcon name={cell} src={section.table.icons[r]} />
+                                {cell}
+                              </span>
+                            ) : (
+                              cell
+                            )}
                           </th>
                         ) : (
-                          <td key={`${i}-${cell}`}>{cell}</td>
+                          <td key={`${i}-${cell}`}>
+                            <RichText text={cell} />
+                          </td>
                         ),
                       )}
                     </tr>
@@ -199,21 +212,39 @@ function VisionBlock({ vision }: { vision: NonNullable<CaseStudy['vision']> }) {
               </table>
             </div>
           )}
-          {section.sources && (
-            <p className="case-study__sources">
-              Sources:{' '}
-              {section.sources.map((src, i) => (
-                <span key={src.href}>
-                  {i > 0 && ' · '}
-                  <a href={src.href} target="_blank" rel="noreferrer">
-                    {src.label}
-                  </a>
-                </span>
-              ))}
-            </p>
-          )}
         </section>
       ))}
     </div>
+  )
+}
+
+const LINK_PATTERN = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g
+
+/** Renders plain text with inline [label](https://url) links turned into anchors. */
+export function RichText({ text }: { text: string }) {
+  const parts: ReactNode[] = []
+  let last = 0
+  for (const match of text.matchAll(LINK_PATTERN)) {
+    const index = match.index ?? 0
+    if (index > last) parts.push(text.slice(last, index))
+    parts.push(
+      <a key={`${index}-${match[2]}`} href={match[2]} target="_blank" rel="noreferrer">
+        {match[1]}
+      </a>,
+    )
+    last = index + match[0].length
+  }
+  if (last < text.length) parts.push(text.slice(last))
+  return <>{parts}</>
+}
+
+function AppIcon({ name, src }: { name: string; src?: string }) {
+  if (src) {
+    return <img className="case-study__app-icon" src={src} alt="" width={28} height={28} loading="lazy" />
+  }
+  return (
+    <span className="case-study__app-icon case-study__app-icon--fallback" aria-hidden="true">
+      {name.charAt(0)}
+    </span>
   )
 }

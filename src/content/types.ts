@@ -41,6 +41,8 @@ export interface CaseStudy {
 export interface VisionTable {
   headers: string[]
   rows: string[][]
+  /** Optional app icon per row (same order as rows), e.g. '/app-icons/x.png'. A lettered tile shows when missing. */
+  icons?: (string | undefined)[]
 }
 
 export interface VisionSection {
@@ -48,10 +50,9 @@ export interface VisionSection {
   paragraphs?: string[]
   table?: VisionTable
   bullets?: string[]
-  sources?: CaseStudyLink[]
 }
 
-/** Forward-looking section. Anything not yet measured is labelled a target. */
+/** Text may contain inline [label](https://url) links. Forward-looking section. Anything not yet measured is labelled a target. */
 export interface CaseStudyVision {
   heading: string
   intro: string

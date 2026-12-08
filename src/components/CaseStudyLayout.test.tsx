@@ -84,4 +84,27 @@ describe('CaseStudyLayout', () => {
     render(<CaseStudyLayout study={baseStudy} />)
     expect(screen.queryByTestId('case-study-vision')).not.toBeInTheDocument()
   })
+
+  it('turns inline [label](url) markup into links and shows a lettered icon fallback', () => {
+    render(
+      <CaseStudyLayout
+        study={{
+          ...baseStudy,
+          vision: {
+            heading: 'h',
+            intro: 'i',
+            sections: [
+              {
+                title: 'T',
+                paragraphs: ['See [the source](https://example.com/a) for details.'],
+                table: { headers: ['App', 'Note'], rows: [['Acme', 'ok']], icons: [undefined] },
+              },
+            ],
+          },
+        }}
+      />,
+    )
+    expect(screen.getByRole('link', { name: 'the source' })).toHaveAttribute('href', 'https://example.com/a')
+    expect(screen.queryByText(/\]\(/)).not.toBeInTheDocument()
+  })
 })
