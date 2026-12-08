@@ -29,10 +29,33 @@ export interface CaseStudy {
   impact?: ImpactStat[] | PlaceholderContent
   quotes?: string[] | PlaceholderContent
 
+  /** Optional forward-looking pitch: "what if we took this further". */
+  vision?: CaseStudyVision
+
   techStack: string[]
   links: CaseStudyLink[]
   /** Live demo / app link surfaced as a distinct "Try it" CTA (US-11). */
   tryItLink?: CaseStudyLink
+}
+
+export interface VisionTable {
+  headers: string[]
+  rows: string[][]
+}
+
+export interface VisionSection {
+  title: string
+  paragraphs?: string[]
+  table?: VisionTable
+  bullets?: string[]
+  sources?: CaseStudyLink[]
+}
+
+/** Forward-looking section. Anything not yet measured is labelled a target. */
+export interface CaseStudyVision {
+  heading: string
+  intro: string
+  sections: VisionSection[]
 }
 
 export interface ImpactStat {

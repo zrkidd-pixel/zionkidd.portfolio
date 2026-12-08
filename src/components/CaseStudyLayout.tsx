@@ -53,6 +53,8 @@ export function CaseStudyLayout({ study }: { study: CaseStudy }) {
       <BonusSection title="Insight" content={study.insight} />
       <Section title="The Solution">{study.solution}</Section>
 
+      {study.vision && <VisionBlock vision={study.vision} />}
+
       <section className="case-study__section">
         <h2>Tech Stack</h2>
         <div className="case-study__tech-chips">
@@ -146,5 +148,72 @@ function QuotesSection({ quotes }: { quotes: CaseStudy['quotes'] }) {
         </ul>
       )}
     </section>
+  )
+}
+
+function VisionBlock({ vision }: { vision: NonNullable<CaseStudy['vision']> }) {
+  return (
+    <div className="case-study__vision" data-testid="case-study-vision">
+      <p className="eyebrow">{vision.heading}</p>
+      <p className="case-study__vision-intro">{vision.intro}</p>
+      {vision.sections.map((section) => (
+        <section key={section.title} className="case-study__section">
+          <h2>{section.title}</h2>
+          {section.paragraphs?.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+          {section.bullets && (
+            <ul className="case-study__bullets">
+              {section.bullets.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          )}
+          {section.table && (
+            <div className="case-study__table-wrap">
+              <table className="case-study__table">
+                <thead>
+                  <tr>
+                    {section.table.headers.map((h) => (
+                      <th key={h} scope="col">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.table.rows.map((row, r) => (
+                    <tr key={`${r}-${row[0]}`}>
+                      {row.map((cell, i) =>
+                        i === 0 ? (
+                          <th key={`${i}-${cell}`} scope="row">
+                            {cell}
+                          </th>
+                        ) : (
+                          <td key={`${i}-${cell}`}>{cell}</td>
+                        ),
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {section.sources && (
+            <p className="case-study__sources">
+              Sources:{' '}
+              {section.sources.map((src, i) => (
+                <span key={src.href}>
+                  {i > 0 && ' · '}
+                  <a href={src.href} target="_blank" rel="noreferrer">
+                    {src.label}
+                  </a>
+                </span>
+              ))}
+            </p>
+          )}
+        </section>
+      ))}
+    </div>
   )
 }

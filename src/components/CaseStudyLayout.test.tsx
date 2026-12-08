@@ -62,4 +62,26 @@ describe('CaseStudyLayout', () => {
     )
     expect(screen.getByTestId('try-it-cta')).toHaveAttribute('href', 'https://example.com')
   })
+
+  it('renders the optional vision block with a table when provided', () => {
+    render(
+      <CaseStudyLayout
+        study={{
+          ...baseStudy,
+          vision: {
+            heading: 'What if we took this further',
+            intro: 'Intro text.',
+            sections: [{ title: 'Metrics', table: { headers: ['A', 'B'], rows: [['x', 'y']] } }],
+          },
+        }}
+      />,
+    )
+    expect(screen.getByTestId('case-study-vision')).toBeInTheDocument()
+    expect(screen.getByRole('table')).toBeInTheDocument()
+  })
+
+  it('omits the vision block when not provided', () => {
+    render(<CaseStudyLayout study={baseStudy} />)
+    expect(screen.queryByTestId('case-study-vision')).not.toBeInTheDocument()
+  })
 })
