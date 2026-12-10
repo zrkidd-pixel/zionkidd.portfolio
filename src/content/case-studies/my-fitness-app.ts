@@ -71,15 +71,19 @@ export const myFitnessApp: CaseStudy = {
       {
         title: 'How I would measure it',
         paragraphs: [
-          'North Star: logged days per week, because a food log only works if it is kept.',
+          "North Star: active days per week. A day counts when you log a workout, a meal, or both. A tracker only works if it's kept, so this measures the habit across everything people come to the app for.",
         ],
         table: {
-          headers: ['Metric', 'Target'],
+          headers: ['Area', 'Metric', 'Starting target'],
           rows: [
-            ['Logged days per week', '5'],
-            ['Median time to log a meal', '15 seconds'],
-            ['Meals accepted without edits', '60%'],
-            ['Day 30 retention', '20%'],
+            ['Whole app', 'Active days per week', '5'],
+            ['Whole app', 'Day 30 retention (still active around day 30)', '20%'],
+            ['Training', 'Planned workouts actually done each week', '80%'],
+            ['Training', 'Suggested weights used without changing them', '70%'],
+            ['Nutrition', 'Median time to log a meal', '15 seconds'],
+            ['Nutrition', 'AI, photo and barcode meals saved without edits', '60%'],
+            ['AI coach', 'Coach changes approved', '50%'],
+            ['AI coach', 'AI cost per active person per month', 'Under 50 cents'],
           ],
         },
       },
